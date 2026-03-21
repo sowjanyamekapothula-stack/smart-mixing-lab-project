@@ -8,101 +8,118 @@ st.set_page_config(page_title="Smart Water Jug Solver", layout="centered")
 if "page" not in st.session_state:
     st.session_state.page = "input"
 
-# ---------------- PAGE 1 ----------------
-if st.session_state.page == "input":
+# 🔥 BACKGROUND (UNCHANGED)
+st.markdown("""
+<style>
+[data-testid="stAppViewContainer"] {
+    background-image: url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
-    # 🎨 CSS
-    st.markdown("""
-    <style>
-    .stApp {
-        background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-        color: white;
-    }
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    z-index: 0;
+}
 
-    .title {
+.main { position: relative; z-index: 1; }
+
+/* 🧪 TITLE */
+.title {
     text-align: center;
     font-size: 42px;
     font-weight: bold;
-    color: #ffd54f;   /* 💛 Yellow */
-    text-shadow: 0px 0px 12px rgba(255, 213, 79, 0.8);  /* ✨ Glow */
+    color: #ffd54f;
+    text-shadow: 0px 0px 12px rgba(255, 213, 79, 0.9);
 }
 
-    .subtitle {
-        text-align: center;
-        color: #cfcfcf;
-        margin-bottom: 25px;
-    }
+/* Subtitle */
+.subtitle {
+    text-align: center;
+    color: #e0e0e0;
+    margin-bottom: 25px;
+}
 
-    .box {
-        background: linear-gradient(to right, #56ccf2, #2f80ed);
-        padding: 18px;
-        border-radius: 12px;
-        text-align: center;
-        font-size: 18px;
-        font-weight: 500;
-        color: black;
-        margin-bottom: 25px;
-    }
+/* Glass Box */
+.box {
+    background:#111;
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    color:white;
+    margin-bottom: 25px;
+}
 
-    /* 💛 Yellow Stylish Labels */
-    label, [data-testid="stWidgetLabel"] {
-        color: #ffd54f !important;
-        font-size: 18px !important;
-        font-weight: 600 !important;
-        letter-spacing: 0.5px;
-        text-shadow: 0px 0px 8px rgba(255, 213, 79, 0.6);
-    }
+/* 💛 Labels */
+label, [data-testid="stWidgetLabel"] {
+    color: #ffd54f !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 0px 8px rgba(255, 213, 79, 0.6);
+}
 
-    /* Input Box */
-    .stNumberInput > div > div > input {
-        background-color: #1e1e1e;
-        color: white;
-        border-radius: 10px;
-    }
+/* Inputs */
+.stNumberInput > div > div > input {
+    background-color: #1e1e1e;
+    color: white;
+    border-radius: 10px;
+}
 
-    /* Button */
-    .stButton>button {
-        background: linear-gradient(to right, #ff9966, #ff5e62);
-        color: white;
-        border-radius: 10px;
-        font-size: 16px;
-        font-weight: bold;
-        padding: 10px 20px;
-        border: none;
-        transition: 0.3s;
-    }
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    transition: 0.3s;
+}
 
-    .stButton>button:hover {
-        transform: scale(1.05);
-        box-shadow: 0px 0px 15px rgba(255, 94, 98, 0.6);
-    }
-    </style>
-    """, unsafe_allow_html=True)
+.stButton>button:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 15px rgba(255, 94, 98, 0.6);
+}
 
-    # HEADER
+</style>
+""", unsafe_allow_html=True)
+
+# ---------------- PAGE 1 ----------------
+if st.session_state.page == "input":
+
     st.markdown('<div class="title">🧪 Smart Water Jug Solver</div>', unsafe_allow_html=True)
+    st.markdown('<div class="subtitle">AI Driven Water Jug Solution</div>', unsafe_allow_html=True)
 
-    # DESCRIPTION BOX
     st.markdown("""
     <div class="box">
     Intelligently compute the optimal steps to achieve your target volume using smart jug operations.
     </div>
     """, unsafe_allow_html=True)
+    st.write("")
 
-    # INPUTS
     col1, col2 = st.columns(2)
 
     with col1:
-        cap1 = st.number_input("💧 Jug A Capacity(litre)", min_value=1, step=1)
+        cap1 = st.number_input("💧 Jug A Capacity(litre)",min_value=1,step=1)
 
     with col2:
-        cap2 = st.number_input("💧 Jug B Capacity(litre)", min_value=1, step=1)
+        cap2 = st.number_input("💧 Jug B Capacity(litre)",min_value=1,step=1)
 
-    target = st.number_input("🎯 Target Volume", min_value=1, step=1)
+
+    target = st.number_input("🎯 Target Volume",min_value=1,step=1)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # BUTTON
     if st.button("🚀 Solve Problem"):
 
         if target > max(cap1, cap2) or target % math.gcd(cap1, cap2) != 0:
@@ -117,7 +134,7 @@ if st.session_state.page == "input":
 # ---------------- PAGE 2 ----------------
 elif st.session_state.page == "solution":
 
-    st.title("🧪 Solution Visualization")
+    st.markdown('<div class="title">🧪 Solution Visualization</div>', unsafe_allow_html=True)
 
     cap1 = st.session_state.cap1
     cap2 = st.session_state.cap2
